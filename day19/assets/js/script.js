@@ -61,7 +61,7 @@ function renderList() {
     console.log(todo);
     todoList.innerHTML += `<div class="todo" data-id="${todo.id}">
           <input type="checkbox" />
-          <input class="task" value="${todo.id}: ${todo.task}" readonly/>
+          <div class="task">${todo.id}: ${todo.task}</div>
 
           <div class="btns">
             <button id="editBtn">Edit</button>
@@ -118,48 +118,48 @@ todos.addEventListener("click", (e) => {
 
   const currentTask = currentTodo.lastElementChild.previousElementSibling;
 
-  if (
-    currentTarget.getAttribute("id") === "editBtn" &&
-    currentTarget.textContent === "Edit"
-  ) {
-    console.log(true);
+  if (currentTarget.getAttribute("id") === "editBtn") {
+    // we move the && check into and nest it inside the first if check: where we first check if the target we clicked is edit button, then inside, we check again if the text is edit
+    if (currentTarget.textContent === "Edit") {
+      currentTarget.textContent = "Save";
 
-    currentTarget.textContent = "Save";
+      const inputElement = document.createElement("input");
+      inputElement.value = currentTask.textContent;
 
-    const inputElement = document.createElement("input");
-    inputElement.value = currentTask.textContent;
+      currentTask.replaceWith(inputElement);
 
-    currentTask.replaceWith(inputElement);
-  } else {
-    console.log(currentTarget);
-    const newDiv = document.createElement("div");
+      // we use only one else if here to check if the text is Save and then conduct the
+    } else if (currentTarget.textContent === "Save") {
+      console.log(currentTarget);
+      const newDiv = document.createElement("div");
 
-    // const currentTask = currentTarget.parentElement.previousElementSibling;
+      const newCurrentTask = currentTarget.parentElement.previousElementSibling;
 
-    console.log("new current task", currentTask);
+      newDiv.textContent = newCurrentTask.value;
 
-    newDiv.textContent = currentTask.value;
+      todoArray.forEach((todo) => {
+        if (todo.id === todoId) {
+          todo.task = newCurrentTask.value;
+        }
+      });
 
-    todoArray.forEach((todo) => {
-      if (todo.id === todoId) {
-        todo.task = currentTask.textContent;
-      }
-    });
+      newCurrentTask.replaceWith(newDiv);
 
-    currentTask.replaceWith(newDiv);
+      currentTarget.textContent = "Edit";
 
-    currentTarget.textContent = "Edit";
+      renderList();
+      renderCompletion();
+    }
   }
 
   if (currentTarget.getAttribute("id") === "deleteBtn") {
     todoArray = todoArray.filter((todo) => {
       return todo.id !== todoId;
     });
-  }
 
-  todoList.innerHTML = "";
-  renderList();
-  renderCompletion();
+    renderList();
+    renderCompletion();
+  }
 });
 
 console.log(todoArray);
