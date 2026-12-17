@@ -1,0 +1,25 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.product-card {
+  max-width: 420px;
+}
+.product-card .product-card-top {
+  display: flex;
+}
+.product-card .product-card-top .img {
+  height: 300px;
+  width: 100%;
+}
+.product-card .product-card-details button {
+  color: black;
+  background-color: orangered;
+  transition: 0.3s;
+}
+.product-card .product-card-details button:hover {
+  background-color: black;
+  color: white;
+}/*# sourceMappingURL=style.css.map */
