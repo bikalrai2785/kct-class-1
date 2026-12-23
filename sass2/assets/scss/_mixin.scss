@@ -1,0 +1,64 @@
+@use "./variable" as vars;
+
+@mixin button($bg-color, $color, $padding) {
+  border: none;
+  outline: none;
+  background-color: $bg-color;
+  color: $color;
+  padding: $padding;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: lighten($color: $bg-color, $amount: 10%);
+  }
+}
+
+.primary-btn-sm {
+  @include button(vars.$primary-color, vars.$text-light, vars.$btn-padding-sm);
+}
+
+.secondary-btn-sm {
+  @include button(
+    vars.$secondary-color,
+    vars.$text-color,
+    vars.$btn-padding-sm
+  );
+}
+
+.primary-btn-md {
+  @include button(vars.$primary-color, vars.$text-light, vars.$btn-padding-md);
+}
+
+.secondary-btn-md {
+  @include button(
+    vars.$secondary-color,
+    vars.$text-color,
+    vars.$btn-padding-md
+  );
+}
+
+.primary-btn-lg {
+  @include button(vars.$primary-color, vars.$text-light, vars.$btn-padding-lg);
+}
+
+.secondary-btn-lg {
+  @include button(
+    vars.$secondary-color,
+    vars.$text-color,
+    vars.$btn-padding-lg
+  );
+}
+
+// .primary-btn-sm {
+//   @include button;
+//   background-color: vars.$primary-color;
+//   padding: vars.$btn-padding-sm;
+// }
+
+// .secondary-btn-sm {
+//   @include button;
+//   background-color: vars.$secondary-color;
+//   padding: vars.$btn-padding-sm;
+// }

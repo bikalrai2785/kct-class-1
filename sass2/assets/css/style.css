@@ -12,8 +12,125 @@ body {
   background-color: #fafafa;
 }
 
+a {
+  text-decoration: none;
+}
+
 .container {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 1.25rem;
+}
+
+.primary-btn-sm {
+  border: none;
+  outline: none;
+  background-color: #3f67ea;
+  color: #eee;
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.primary-btn-sm:hover {
+  background-color: rgb(108.9718309859, 139.3943661972, 239.0281690141);
+}
+
+.secondary-btn-sm {
+  border: none;
+  outline: none;
+  background-color: #8bdeff;
+  color: #111;
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.secondary-btn-sm:hover {
+  background-color: rgb(190, 236.5086206897, 255);
+}
+
+.primary-btn-md {
+  border: none;
+  outline: none;
+  background-color: #3f67ea;
+  color: #eee;
+  padding: 6px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.primary-btn-md:hover {
+  background-color: rgb(108.9718309859, 139.3943661972, 239.0281690141);
+}
+
+.secondary-btn-md {
+  border: none;
+  outline: none;
+  background-color: #8bdeff;
+  color: #111;
+  padding: 6px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.secondary-btn-md:hover {
+  background-color: rgb(190, 236.5086206897, 255);
+}
+
+.primary-btn-lg {
+  border: none;
+  outline: none;
+  background-color: #3f67ea;
+  color: #eee;
+  padding: 8px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.primary-btn-lg:hover {
+  background-color: rgb(108.9718309859, 139.3943661972, 239.0281690141);
+}
+
+.secondary-btn-lg {
+  border: none;
+  outline: none;
+  background-color: #8bdeff;
+  color: #111;
+  padding: 8px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.secondary-btn-lg:hover {
+  background-color: rgb(190, 236.5086206897, 255);
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header nav .nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: red;
+  min-height: 100vh;
+  padding: 16px;
+  position: fixed;
+  top: 0;
+  right: 0;
+}
+header nav .nav-links .links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+header nav .nav-links .links .link::after {
+  content: "";
+  display: block;
+  background-color: black;
+  height: 2px;
+  width: 100%;
 }/*# sourceMappingURL=style.css.map */
