@@ -111,26 +111,58 @@ header nav {
   align-items: center;
   justify-content: space-between;
 }
+@media (min-width: 769px) {
+  header nav .hamburger-menu {
+    display: none;
+  }
+}
 header nav .nav-links {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 20px;
-  background-color: red;
+  background-color: rgb(224, 224, 230);
   min-height: 100vh;
   padding: 16px;
   position: fixed;
   top: 0;
   right: 0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.4);
+  transform: translate(100%);
+  animation: slide 0.5s ease-in-out forwards;
+}
+header nav .nav-links i {
+  margin-left: auto;
+  padding: 4px;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+header nav .nav-links i:hover {
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
 }
 header nav .nav-links .links {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
+header nav .nav-links .links .link {
+  color: #111;
+}
 header nav .nav-links .links .link::after {
   content: "";
   display: block;
-  background-color: black;
+  background-color: #3f67ea;
   height: 2px;
+  width: 0;
+  transition: width 0.3s;
+}
+header nav .nav-links .links .link:hover::after {
   width: 100%;
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translate(0);
+  }
 }/*# sourceMappingURL=style.css.map */

@@ -1,19 +1,41 @@
+@use "./variable" as vars;
+
 header {
   nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
 
+    .hamburger-menu {
+      @media (min-width: 769px) {
+        display: none;
+      }
+    }
+
     .nav-links {
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 20px;
-      background-color: red;
+      background-color: rgb(224, 224, 230);
       min-height: 100vh;
       padding: 16px;
       position: fixed;
       top: 0;
       right: 0;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.4);
+      transform: translate(100%);
+      animation: slide 0.5s ease-in-out forwards;
+
+      i {
+        margin-left: auto;
+        padding: 4px;
+        cursor: pointer;
+        transition: box-shadow 0.3s;
+
+        &:hover {
+          box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+        }
+      }
 
       .links {
         display: flex;
@@ -21,13 +43,29 @@ header {
         gap: 16px;
 
         .link {
+          color: vars.$text-color;
+
           &::after {
             content: "";
             display: block;
-            background-color: black;
+            background-color: vars.$primary-color;
             height: 2px;
+            width: 0;
+            transition: width 0.3s;
+          }
+
+          &:hover::after {
             width: 100%;
           }
+        }
+      }
+
+      @keyframes slide {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translate(0);
         }
       }
     }
