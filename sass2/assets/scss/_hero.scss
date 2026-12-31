@@ -1,0 +1,27 @@
+@use "./variable" as *;
+
+#hero {
+  background-image: url("https://images.unsplash.com/photo-1778818337872-65f8368fbbba?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  .overlay {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    height: 100%;
+    width: 100%;
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      color: $text-light;
+      height: 100%;
+    }
+  }
+}
